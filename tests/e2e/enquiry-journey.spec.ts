@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { expectedSiteUrl } from "./site-url";
 
 /**
  * Public website customer journey and booking E2E tests:
@@ -161,7 +162,7 @@ test.describe("Sitemap and robots.txt", () => {
     expect(res.status()).toBe(200);
     const body = await res.text();
     expect(body).toContain("Allow: /");
-    expect(body).toContain("Sitemap: https://veenuselectronics.com/sitemap.xml");
+    expect(body).toContain(`Sitemap: ${expectedSiteUrl()}/sitemap.xml`);
     expect(body).not.toContain("Disallow: /admin");
     expect(body).not.toContain("/admin");
   });
@@ -170,12 +171,20 @@ test.describe("Sitemap and robots.txt", () => {
     const res = await request.get("/sitemap.xml");
     expect(res.status()).toBe(200);
     const xml = await res.text();
-    expect(xml).toContain("https://veenuselectronics.com/tv-repair");
-    expect(xml).toContain("https://veenuselectronics.com/tv-repair/led-tv-repair");
-    expect(xml).toContain("https://veenuselectronics.com/tv-brand-repair/samsung-tv-repair");
-    expect(xml).toContain("https://veenuselectronics.com/tv-problems/tv-screen-repair");
-    expect(xml).toContain("https://veenuselectronics.com/contact-us");
-    expect(xml).toContain("https://veenuselectronics.com/book-repair");
+    const siteUrl = expectedSiteUrl();
+    for (const path of [
+      "/tv-repair",
+      "/tv-repair/led-tv-repair",
+      "/tv-brand-repair/samsung-tv-repair",
+      "/tv-problems/tv-screen-repair",
+      "/contact-us",
+      "/book-repair",
+    ]) {
+      expect(xml).toContain(`<loc>${siteUrl}${path}</loc>`);
+    }
+    // No entry may point at any other host.
+    const hosts = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).origin);
+    expect([...new Set(hosts)]).toEqual([new URL(siteUrl).origin]);
     expect(xml).not.toContain("/admin");
   });
 

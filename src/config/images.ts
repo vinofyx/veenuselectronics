@@ -1,10 +1,11 @@
 /**
  * Photography used across the site.
  *
- * Free-licence photos from Unsplash (https://unsplash.com/license), stored locally in
- * /public/images/photos as responsive AVIF + WebP files (480/768/1080/1440 px wide).
- * They illustrate the type of work and equipment - they are NOT photos of the Veenus
- * Electronics workshop, so alt text describes the scene only.
+ * Stored locally in /public/images/photos as responsive AVIF + WebP files.
+ * `workshopTv` was supplied by the client. All other photos are free-licence images from
+ * Unsplash (https://unsplash.com/license) at 480/768/1080/1440 px wide. Those illustrate the
+ * type of work and equipment - they are NOT photos of the Veenus Electronics workshop, so alt
+ * text describes the scene only.
  *
  * To use your own workshop photo: export it as <name>-480/-768/-1080/-1440 .webp and .avif
  * into /public/images/photos and point `file` below at <name>.
@@ -14,6 +15,8 @@ export type Photo = { file: string; alt: string; width: number; height: number; 
 const W = [480, 768, 1080, 1440];
 
 export const photos = {
+  /** Client-supplied photo: a smart TV powered on, on a workshop bench. Used as the homepage hero. */
+  workshopTv: { file: "veenus-workshop-smart-tv", width: 1156, height: 770, widths: [480, 768, 1156], alt: "Smart TV powered on and showing the Google TV start-up screen on a repair workshop bench" },
   /** Hands repairing a power board with capacitors, heatsink and screwdriver. */
   boardRepair: { file: "tv-power-board-repair", width: 1440, height: 960, widths: W, alt: "Technician repairing a power supply circuit board with a precision screwdriver" },
   /** Soldering on a dark circuit board. */
@@ -32,8 +35,6 @@ export const photos = {
   modernTv: { file: "wall-mounted-tv-modern-room", width: 1440, height: 1920, widths: W, alt: "Wall-mounted television in a modern living room" },
   /** Screen showing static/noise - a TV fault. */
   screenNoise: { file: "tv-screen-static", width: 1440, height: 1800, widths: W, alt: "Television screen showing static noise" },
-  /** Bookshelf speaker. */
-  speaker: { file: "bookshelf-speaker", width: 1440, height: 960, widths: W, alt: "Bookshelf loudspeaker on a dark surface" },
   /* ---- Fault-specific photos (TV problems) ---- */
   /** Wall-mounted flat-screen TV, switched off. */
   tvOff: { file: "tv-not-turning-on", width: 1440, height: 1920, widths: W, alt: "Wall-mounted flat-screen TV switched off above a white media unit" },
@@ -51,8 +52,6 @@ export const photos = {
   circuitDark: { file: "tv-power-supply-components", width: 1440, height: 960, widths: W, alt: "Macro view of components on a dark circuit board" },
   /** Wi-Fi router with antennas and status lights. */
   router: { file: "wifi-router", width: 1440, height: 960, widths: W, alt: "Wi-Fi router with antennas and a network cable connected" },
-  /** Home theatre room with TV and speakers. */
-  homeTheatre: { file: "home-theatre-tv-speakers", width: 1440, height: 1080, widths: W, alt: "Home theatre setup with a television and floor-standing speakers" },
 } satisfies Record<string, Photo>;
 
 export type PhotoKey = keyof typeof photos;
@@ -85,12 +84,6 @@ const PAGE_PHOTOS: Record<string, PhotoKey> = {
   "/tv-problems/tv-wifi-problem": "router",
   "/tv-problems/tv-restarting-problem": "remote",
   "/tv-problems/tv-screen-repair": "modernTv",
-  "/electronics-repair/home-theatre-repair": "homeTheatre",
-  "/electronics-repair/speaker-repair": "speaker",
-  "/electronics-repair/amplifier-repair": "boardRepair",
-  "/electronics-repair/projector-repair": "componentWork",
-  "/electronics-repair/dvd-player-repair": "solderingIron",
-  "/electronics-repair/set-top-box-repair": "remote",
 };
 
 /** Homepage problem tiles: avoid repeating the hero's photos on the same page. */

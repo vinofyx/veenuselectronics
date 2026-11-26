@@ -8,7 +8,7 @@ export const generateMetadata = () =>
   buildMetadata({
     title: "TV Repair Services - LED, LCD, Smart, OLED, QLED",
     description:
-      "All TV repair services from Veenus Electronics: LED, LCD, Smart, OLED, QLED, Android and 4K TV repair. Professional diagnosis and transparent estimates.",
+      "LED, LCD, Smart, OLED, QLED, Android and 4K TV repair in Secunderabad and nearby areas. Professional diagnosis and transparent estimates.",
     path: "/tv-repair",
   });
 

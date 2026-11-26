@@ -1,8 +1,6 @@
 import {
-  Box,
   Cable,
   Cpu,
-  Disc,
   Home,
   Layers,
   Maximize2,
@@ -13,11 +11,8 @@ import {
   MonitorSmartphone,
   Plug,
   Power,
-  Projector,
-  Radio,
   RefreshCw,
   Sparkles,
-  Speaker,
   Sun,
   Tv,
   Volume2,
@@ -44,11 +39,6 @@ const MAP: Record<IconKey, LucideIcon> = {
   hdmi: Cable,
   wifi: Wifi,
   refresh: RefreshCw,
-  speaker: Speaker,
-  amp: Radio,
-  projector: Projector,
-  disc: Disc,
-  box: Box,
   home: Home,
 };
 

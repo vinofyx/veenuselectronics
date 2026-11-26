@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { expectedSiteUrl } from "./site-url";
 
 test.beforeEach(async ({ page: _page }, info) => {
   test.skip(info.project.name !== "desktop", "SEO checks run once");
@@ -28,6 +29,7 @@ test("priority pages: unique title, description, canonical, OG, JSON-LD, indexab
     const canonical = await page.locator('link[rel="canonical"]').getAttribute("href");
     expect(canonical).toMatch(new RegExp(`${path}$`));
     expect(canonical).not.toContain("localhost"); // NEXT_PUBLIC_SITE_URL must be set in production
+    expect(canonical).toBe(`${expectedSiteUrl()}${path}`);
     await expect(page.locator('meta[property="og:title"]')).toHaveCount(1);
     await expect(page.locator('meta[property="og:image"]')).toHaveCount(1);
     expect(await page.locator('meta[name="robots"][content*="noindex"]').count()).toBe(0);

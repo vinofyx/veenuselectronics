@@ -1,6 +1,9 @@
 import { absoluteUrl, site } from "@/config/site";
 import { hasAddress, hasGeo, hasPhone, type Business } from "@/config/business";
+import { STATIC_SERVICE_AREAS } from "@/config/service-areas";
 import type { Faq } from "@/content/types";
+
+const areasServed = () => STATIC_SERVICE_AREAS.map((a) => ({ "@type": "Place", name: a.area_name }));
 
 /** LocalBusiness schema. Only includes configured fields - nothing invented, no ratings. */
 export function localBusinessSchema(b: Business) {
@@ -9,10 +12,9 @@ export function localBusinessSchema(b: Business) {
   const data: Record<string, unknown> = {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
-    additionalType: "https://schema.org/ElectronicsRepair",
     "@id": absoluteUrl("/#business"),
     name: b.name,
-    description: `${site.tagline} - LED, LCD, Smart, OLED and QLED TV repair services.`,
+    description: `LED, LCD, Smart, Android, OLED and QLED TV repair in ${site.primaryArea} and surrounding areas.`,
     url: site.url,
     image: b.logoUrl || absoluteUrl("/og-image.png"),
     logo: b.logoUrl || absoluteUrl("/brand/veenus-logo.png"),
@@ -25,9 +27,8 @@ export function localBusinessSchema(b: Business) {
       "TV backlight repair",
       "TV motherboard repair",
       "TV screen repair",
-      "Home theatre repair",
-      "Speaker repair",
-      "Amplifier repair",
+      "Android TV repair",
+      "LCD TV repair",
     ],
   };
   if (hasPhone(b)) {
@@ -50,7 +51,7 @@ export function localBusinessSchema(b: Business) {
   } else if (hasAddress(b)) {
     data.hasMap = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([street, a.locality, a.postcode, "India"].filter(Boolean).join(", "))}`;
   }
-  if (a.city) data.areaServed = { "@type": "City", name: a.city };
+  data.areaServed = areasServed();
   // aggregateRating intentionally omitted. Never add ratings that are not real and verifiable.
   return data;
 }
@@ -67,7 +68,7 @@ export function organizationSchema(b: Business) {
   };
 }
 
-export function serviceSchema(name: string, description: string, path: string, city?: string) {
+export function serviceSchema(name: string, description: string, path: string) {
   return {
     "@context": "https://schema.org",
     "@type": "Service",
@@ -76,7 +77,7 @@ export function serviceSchema(name: string, description: string, path: string, c
     serviceType: name,
     url: absoluteUrl(path),
     provider: { "@id": absoluteUrl("/#business") },
-    ...(city ? { areaServed: { "@type": "City", name: city } } : {}),
+    areaServed: areasServed(),
   };
 }
 

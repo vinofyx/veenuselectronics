@@ -29,6 +29,10 @@ const nextConfig = {
     // Inline the (small, ~11 KB gzipped) stylesheet into each page so it no longer blocks first render.
     inlineCss: true,
   },
+  async redirects() {
+    // Non-TV repair services were withdrawn: their old URLs move permanently to the TV repair hub.
+    return [{ source: "/electronics-repair/:path*", destination: "/tv-repair", statusCode: 301 }];
+  },
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },

@@ -6,7 +6,6 @@ import { mainNav, footerLinks } from "../../src/config/navigation";
 import { tvServices } from "../../src/content/tv-services";
 import { tvProblems } from "../../src/content/tv-problems";
 import { brands } from "../../src/content/brands";
-import { electronics } from "../../src/content/electronics";
 import { blogPosts } from "../../src/content/blog";
 
 const ROOT = path.resolve(__dirname, "../..");
@@ -29,7 +28,6 @@ function publicRoutes(): Set<string> {
   tvServices.forEach((s) => routes.add(`/tv-repair/${s.slug}`));
   tvProblems.forEach((s) => routes.add(`/tv-problems/${s.slug}`));
   brands.forEach((s) => routes.add(`/tv-brand-repair/${s.slug}`));
-  electronics.forEach((s) => routes.add(`/electronics-repair/${s.slug}`));
   blogPosts.forEach((s) => routes.add(`/blog/${s.slug}`));
   return routes;
 }
@@ -38,12 +36,12 @@ describe("navigation and internal links", () => {
   const routes = publicRoutes();
 
   it("has the expected number of public routes", () => {
-    // 15 static + 7 TV services + 11 problems + 9 brands + 6 electronics + 3 guides
-    assert.equal(routes.size, 51, [...routes].sort().join("\n"));
+    // 14 static + 7 TV services + 11 problems + 9 brands + 3 guides
+    assert.equal(routes.size, 44, [...routes].sort().join("\n"));
   });
 
   it("dynamic slugs are unique", () => {
-    for (const list of [tvServices, tvProblems, brands, electronics, blogPosts]) {
+    for (const list of [tvServices, tvProblems, brands, blogPosts]) {
       const slugs = list.map((x) => x.slug);
       assert.equal(new Set(slugs).size, slugs.length);
     }
@@ -60,7 +58,7 @@ describe("navigation and internal links", () => {
   });
 
   it("every 'related' link in page content resolves", () => {
-    for (const p of [...tvServices, ...tvProblems, ...brands, ...electronics, ...blogPosts]) {
+    for (const p of [...tvServices, ...tvProblems, ...brands, ...blogPosts]) {
       for (const r of p.related) assert.ok(routes.has(r), `${p.slug} -> broken related link ${r}`);
     }
   });
@@ -85,7 +83,7 @@ describe("navigation and internal links", () => {
   });
 
   it("every page has a unique meta title and a description of sensible length", () => {
-    const all = [...tvServices, ...tvProblems, ...brands, ...electronics];
+    const all = [...tvServices, ...tvProblems, ...brands];
     const titles = all.map((p) => p.metaTitle);
     assert.equal(new Set(titles).size, titles.length, "duplicate meta titles");
     for (const p of all) {

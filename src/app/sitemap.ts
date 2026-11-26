@@ -3,7 +3,6 @@ import { absoluteUrl } from "@/config/site";
 import { tvServices } from "@/content/tv-services";
 import { tvProblems } from "@/content/tv-problems";
 import { brands } from "@/content/brands";
-import { electronics } from "@/content/electronics";
 import { blogPosts } from "@/content/blog";
 import { getBusiness } from "@/lib/business";
 import { isPathOffered } from "@/config/business";
@@ -27,8 +26,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...tvProblems.map((p) => entry(`/tv-problems/${p.slug}`, 0.8)),
     entry("/tv-brand-repair", 0.8),
     ...brands.map((b) => entry(`/tv-brand-repair/${b.slug}`, 0.7)),
-    entry("/electronics-repair", 0.6),
-    ...electronics.map((e) => entry(`/electronics-repair/${e.slug}`, 0.6)),
     entry("/contact-us", 0.7),
     entry("/service-areas", 0.7, "weekly"),
     entry("/about-us", 0.5),

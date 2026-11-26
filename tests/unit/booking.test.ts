@@ -12,12 +12,27 @@ import {
   WHATSAPP_BOOKING,
   WHATSAPP_GENERAL,
   SMS_BOOKING,
+  type Business,
 } from "../../src/config/business";
 import { normaliseMobile } from "../../src/lib/validation";
 
+/** A business with no contact details at all, to test the fallbacks. */
+const blank = (): Business => ({
+  ...envBusiness(),
+  phone: "",
+  phoneDisplay: "",
+  phoneSecondary: "",
+  phoneSecondaryDisplay: "",
+  whatsapp: "",
+  whatsappSecondary: "",
+  email: "",
+  mapsUrl: "",
+  address: { doorNumber: "", street: "", locality: "", city: "", state: "", postcode: "", country: "IN" },
+});
+
 describe("Direct Booking: Phone Channels", () => {
   it("generates correct click-to-call link with standard Indian mobile", () => {
-    const b = mergeBusiness(envBusiness(), { phone: "+916300473113", phone_display: "+91 63004 73113" });
+    const b = mergeBusiness(blank(), { phone: "+916300473113", phone_display: "+91 63004 73113" });
     assert.equal(telHref(b), "tel:+916300473113");
     const phones = allPhones(b);
     assert.equal(phones.length, 1);
@@ -26,7 +41,7 @@ describe("Direct Booking: Phone Channels", () => {
   });
 
   it("supports primary and secondary phone numbers simultaneously", () => {
-    const b = mergeBusiness(envBusiness(), {
+    const b = mergeBusiness(blank(), {
       phone: "+916300473113",
       phone_secondary: "+919000000002",
       phone_secondary_display: "+91 90000 00002",
@@ -39,7 +54,7 @@ describe("Direct Booking: Phone Channels", () => {
   });
 
   it("gracefully falls back to /contact-us when phone is unconfigured", () => {
-    const b = envBusiness();
+    const b = blank();
     assert.equal(telHref(b), "/contact-us");
     assert.equal(allPhones(b).length, 0);
   });
@@ -47,14 +62,14 @@ describe("Direct Booking: Phone Channels", () => {
 
 describe("Direct Booking: WhatsApp Channels", () => {
   it("formats standard WhatsApp click-to-chat URL with country code", () => {
-    const b = mergeBusiness(envBusiness(), { whatsapp: "916300473113" });
+    const b = mergeBusiness(blank(), { whatsapp: "916300473113" });
     const href = whatsappHref(b);
     assert.ok(href.startsWith("https://wa.me/916300473113?text="));
     assert.ok(href.includes(encodeURIComponent(WHATSAPP_GENERAL())));
   });
 
   it("formats structured repair request template in WhatsApp", () => {
-    const b = mergeBusiness(envBusiness(), { whatsapp: "916300473113", business_name: "Veenus Electronics" });
+    const b = mergeBusiness(blank(), { whatsapp: "916300473113", business_name: "Veenus Electronics" });
     const template = WHATSAPP_BOOKING(b);
     assert.ok(template.includes("Veenus Electronics"));
     assert.ok(template.includes("TV Brand"));
@@ -65,7 +80,7 @@ describe("Direct Booking: WhatsApp Channels", () => {
   });
 
   it("supports primary and secondary WhatsApp channels", () => {
-    const b = mergeBusiness(envBusiness(), {
+    const b = mergeBusiness(blank(), {
       whatsapp: "916300473113",
       whatsapp_secondary: "919000000002",
     });
@@ -76,7 +91,7 @@ describe("Direct Booking: WhatsApp Channels", () => {
   });
 
   it("gracefully falls back to /contact-us when WhatsApp is unconfigured", () => {
-    const b = envBusiness();
+    const b = blank();
     assert.equal(whatsappHref(b), "/contact-us");
     assert.equal(allWhatsApps(b).length, 0);
   });
@@ -84,7 +99,7 @@ describe("Direct Booking: WhatsApp Channels", () => {
 
 describe("Direct Booking: SMS Channels", () => {
   it("formats standard SMS booking URL with pre-filled repair details body", () => {
-    const b = mergeBusiness(envBusiness(), { phone: "+916300473113" });
+    const b = mergeBusiness(blank(), { phone: "+916300473113" });
     const template = SMS_BOOKING(b);
     const href = smsHref(b, template);
     assert.ok(href.startsWith("sms:+916300473113?body="));
@@ -94,7 +109,7 @@ describe("Direct Booking: SMS Channels", () => {
   });
 
   it("gracefully falls back to /contact-us when phone for SMS is unconfigured", () => {
-    const b = envBusiness();
+    const b = blank();
     assert.equal(smsHref(b), "/contact-us");
     assert.equal(allSms(b).length, 0);
   });

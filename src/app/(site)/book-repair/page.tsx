@@ -8,7 +8,7 @@ import { TrackedLink } from "@/components/TrackedLink";
 export const generateMetadata = () =>
   buildMetadata({
     title: "Book a TV Repair - Call, WhatsApp or Message",
-    description: "Book a TV or electronics repair with Veenus Electronics. Connect directly by phone call, WhatsApp or SMS.",
+    description: "Book a TV repair in Secunderabad with Veenus Electronics. Connect directly by phone call, WhatsApp or SMS.",
     path: "/book-repair",
   });
 

@@ -5,7 +5,8 @@ import { allPhones, fullAddress, hasAddress, hasWhatsApp, isPathOffered, mapsSea
 import { getBusiness } from "@/lib/business";
 import { tvServices } from "@/content/tv-services";
 import { tvProblems } from "@/content/tv-problems";
-import { electronics } from "@/content/electronics";
+import { brandDirectory } from "@/content/brands";
+import { site } from "@/config/site";
 import { Logo } from "../Logo";
 
 const FOOTER_PROBLEMS = ["tv-not-turning-on", "tv-black-screen", "tv-sound-but-no-picture", "tv-screen-lines", "tv-backlight-repair", "tv-motherboard-repair"];
@@ -19,7 +20,10 @@ export async function Footer() {
   const problemLinks = FOOTER_PROBLEMS.map((s) => tvProblems.find((p) => p.slug === s))
     .filter((p): p is NonNullable<typeof p> => Boolean(p))
     .map((p) => ({ label: p.label, href: `/tv-problems/${p.slug}` }));
-  const elecLinks = electronics.map((e) => ({ label: e.title, href: `/electronics-repair/${e.slug}` })).filter((l) => isPathOffered(b, l.href));
+  // A brand without its own page is labelled as such and leads to the contact page.
+  const brandLinks = brandDirectory(b.brands).map((x) =>
+    x.page ? { label: x.name, href: `/tv-brand-repair/${x.page.slug}` } : { label: `${x.name} (contact us)`, href: "/contact-us" },
+  );
 
   return (
     <footer className="bg-brand-900 pb-28 text-brand-200 md:pb-24">
@@ -27,7 +31,7 @@ export async function Footer() {
         {/* Brand + contact */}
         <div className="sm:col-span-2 lg:col-span-4">
           <Logo tone="light" />
-          <p className="mt-4 text-[14.5px] text-brand-200">Professional TV repair in {b.address.locality || "Hyderabad"}.</p>
+          <p className="mt-4 text-[14.5px] text-brand-200">Professional TV repair in {site.primaryArea} and surrounding areas.</p>
           <ul className="mt-6 space-y-3 text-[14.5px]">
             {phones.map((p) => (
               <li key={p.number}>
@@ -66,14 +70,14 @@ export async function Footer() {
 
         <FooterCol className="lg:col-span-2" title="TV Repair" links={tvLinks} />
         <FooterCol className="lg:col-span-2" title="TV Problems" links={problemLinks} more={{ label: "All TV problems", href: "/tv-problems" }} />
-        <FooterCol className="lg:col-span-2" title="Electronics" links={elecLinks} />
+        <FooterCol className="lg:col-span-2" title="TV Brands" links={brandLinks} />
         <FooterCol className="lg:col-span-2" title="Company" links={footerLinks.company} />
       </div>
 
       <div className="border-t border-white/10">
         <div className="container flex flex-col gap-3 py-6 text-[12.5px] text-brand-300 sm:flex-row sm:items-center sm:justify-between">
           <p>
-            &copy; {year} {b.name}. Independent repair service &mdash; not an authorised service centre of any manufacturer.
+            &copy; {year} {b.name}. All Rights Reserved.
           </p>
           <ul className="flex shrink-0 gap-5">
             {footerLinks.legal.map((l) => (

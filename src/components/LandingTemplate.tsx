@@ -5,7 +5,6 @@ import type { LandingPage } from "@/content/types";
 import { tvServices } from "@/content/tv-services";
 import { tvProblems } from "@/content/tv-problems";
 import { brands } from "@/content/brands";
-import { electronics } from "@/content/electronics";
 import { serviceSchema } from "@/lib/schema";
 import { getBusiness } from "@/lib/business";
 import { isPathOffered } from "@/config/business";
@@ -14,11 +13,11 @@ import { FaqList, PageHero } from "./blocks";
 import { CallButton, WhatsAppButton } from "./CtaButtons";
 import { JsonLd } from "./JsonLd";
 
-export type LandingVariant = "service" | "problem" | "brand" | "electronics";
+export type LandingVariant = "service" | "problem" | "brand";
 
 function pageFor(href: string) {
   const slug = href.split("/").filter(Boolean).pop() ?? "";
-  return [...tvServices, ...tvProblems, ...brands, ...electronics].find((p) => p.slug === slug);
+  return [...tvServices, ...tvProblems, ...brands].find((p) => p.slug === slug);
 }
 function labelFor(href: string): string {
   const hit = pageFor(href);
@@ -32,14 +31,12 @@ const EYEBROW: Record<LandingVariant, string> = {
   service: "TV repair",
   problem: "TV problem",
   brand: "Brand repair",
-  electronics: "Electronics repair",
 };
 
 const FALLBACK_PHOTO: Record<LandingVariant, PhotoKey> = {
   service: "livingRoomTv",
   problem: "boardRepair",
   brand: "modernTv",
-  electronics: "homeTheatre",
 };
 
 type Props = {
@@ -64,7 +61,7 @@ export async function LandingTemplate({ page, basePath, breadcrumbs, variant = "
 
   return (
     <>
-      <JsonLd data={serviceSchema(page.title, page.metaDescription, path, b.address.city || undefined)} />
+      <JsonLd data={serviceSchema(page.title, page.metaDescription, path)} />
       <PageHero
         title={page.title}
         intro={page.summary}

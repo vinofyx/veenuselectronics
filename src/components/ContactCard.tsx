@@ -13,12 +13,13 @@ export async function ContactCard({ title = "Contact information" }: { title?: s
   return (
     <section className="card p-6 sm:p-8">
       <h2 className="text-[24px]">{title}</h2>
-      <div className="mt-6 grid gap-4 sm:grid-cols-2">
+      <div className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {phones.length > 0 && (
           <Tile icon={<Phone className="h-5 w-5" aria-hidden />} label="Phone" tone="brand">
-            {phones.map((p) => (
-              <a key={p.number} href={p.href} className="block font-display text-[17px] font-bold text-brand-800 hover:text-accent-600">
-                {p.display}
+            {phones.map((p, i) => (
+              <a key={p.number} href={p.href} className="flex min-h-[32px] flex-wrap items-center gap-x-2 font-display text-[17px] font-bold text-brand-800 hover:text-accent-600">
+                <span className="whitespace-nowrap">{p.display}</span>
+                <span className="text-[11.5px] font-semibold uppercase tracking-wider text-ink-muted">{i === 0 ? "Primary" : "Alternate"}</span>
               </a>
             ))}
           </Tile>
@@ -26,8 +27,8 @@ export async function ContactCard({ title = "Contact information" }: { title?: s
         {whatsapps.length > 0 && (
           <Tile icon={<MessageCircle className="h-5 w-5" aria-hidden />} label="WhatsApp" tone="whatsapp">
             {whatsapps.map((w) => (
-              <a key={w.number} href={w.href} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 font-semibold text-brand-800 hover:text-whatsapp-700">
-                Chat on {w.display} <ArrowUpRight className="h-3.5 w-3.5 text-ink-muted" aria-hidden />
+              <a key={w.number} href={w.href} target="_blank" rel="noopener noreferrer" className="flex min-h-[32px] items-center gap-1 font-semibold text-brand-800 hover:text-whatsapp-700">
+                <span className="whitespace-nowrap">{w.display}</span> <ArrowUpRight className="h-3.5 w-3.5 text-ink-muted" aria-hidden />
               </a>
             ))}
           </Tile>
@@ -45,7 +46,7 @@ export async function ContactCard({ title = "Contact information" }: { title?: s
           </Tile>
         )}
         {hasAddress(b) && (
-          <div className="sm:col-span-2">
+          <div className="md:col-span-full">
             <Tile icon={<MapPin className="h-5 w-5" aria-hidden />} label="Workshop address" tone="accent">
               <p className="font-medium leading-relaxed text-brand-800">{fullAddress(b)}</p>
               <a href={mapsUrl} target="_blank" rel="noopener noreferrer" className="btn-outline mt-3 h-10 min-h-0 px-4 text-[13.5px]">

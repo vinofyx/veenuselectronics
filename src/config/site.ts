@@ -21,8 +21,10 @@ function resolveSiteUrl(): string {
 export const site = {
   /** Default brand name from business details. */
   name: "Veenus Electronics",
-  tagline: "Expert TV Repair and Electronics Service",
+  tagline: "Expert TV Repair Service",
   primarySpeciality: "LED, LCD and Smart TV Repair",
+  /** Main locality used in page titles and local copy. The full list is in ./service-areas.ts. */
+  primaryArea: "Secunderabad",
   url: resolveSiteUrl(),
   gaId: env(process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID),
   gscVerification: env(process.env.NEXT_PUBLIC_GSC_VERIFICATION),

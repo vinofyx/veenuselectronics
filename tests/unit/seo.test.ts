@@ -5,7 +5,6 @@ import path from "node:path";
 import { tvServices } from "../../src/content/tv-services";
 import { tvProblems } from "../../src/content/tv-problems";
 import { brands } from "../../src/content/brands";
-import { electronics } from "../../src/content/electronics";
 import { blogPosts } from "../../src/content/blog";
 
 const SITE = path.resolve(__dirname, "../../src/app/(site)");
@@ -46,7 +45,6 @@ function allMeta(): Meta[] {
     ...dyn("/tv-repair", tvServices),
     ...dyn("/tv-problems", tvProblems),
     ...dyn("/tv-brand-repair", brands),
-    ...dyn("/electronics-repair", electronics),
     ...blogPosts.map((p) => ({ route: `/blog/${p.slug}`, title: p.title, description: p.description, canonicalPath: `/blog/${p.slug}` })),
   ];
 }
@@ -54,18 +52,18 @@ function allMeta(): Meta[] {
 describe("SEO metadata across all public routes", () => {
   const meta = allMeta();
 
-  it("covers all 51 routes", () => assert.equal(meta.length, 51));
+  it("covers all 44 routes", () => assert.equal(meta.length, 44));
 
   it("every canonical path matches its own route", () => {
     for (const m of meta) assert.equal(m.canonicalPath, m.route, `${m.route} canonical points to ${m.canonicalPath}`);
   });
 
-  it("all 51 titles are unique", () => {
+  it("all 44 titles are unique", () => {
     const dupes = meta.map((m) => m.title).filter((t, i, a) => a.indexOf(t) !== i);
     assert.deepEqual(dupes, []);
   });
 
-  it("all 51 meta descriptions are unique", () => {
+  it("all 44 meta descriptions are unique", () => {
     const dupes = meta.map((m) => m.description).filter((t, i, a) => a.indexOf(t) !== i);
     assert.deepEqual(dupes, []);
   });
@@ -99,7 +97,7 @@ describe("SEO metadata across all public routes", () => {
   });
 
   it("every landing page has substantial unique content (no thin pages)", () => {
-    for (const p of [...tvServices, ...tvProblems, ...brands, ...electronics]) {
+    for (const p of [...tvServices, ...tvProblems, ...brands]) {
       const words = [p.intro.join(" "), ...p.sections.map((s) => [s.heading, s.body ?? "", ...(s.bullets ?? [])].join(" ")), ...p.faqs.map((f) => f.q + " " + f.a)]
         .join(" ")
         .split(/\s+/).length;

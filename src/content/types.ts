@@ -26,11 +26,6 @@ export type IconKey =
   | "hdmi"
   | "wifi"
   | "refresh"
-  | "speaker"
-  | "amp"
-  | "projector"
-  | "disc"
-  | "box"
   | "home";
 
 export type LandingPage = {

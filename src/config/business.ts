@@ -2,11 +2,13 @@
  * Business details model - safe to import from server AND client code.
  *
  * Source of truth:
- *   1. NEXT_PUBLIC_* environment variables (production verified values)
- *   2. Empty / Unset → the website hides whatever depends on that value.
- * Nothing is invented: there are no hard-coded phone numbers, addresses or claims.
+ *   1. NEXT_PUBLIC_* environment variables, when set
+ *   2. Client-confirmed contact details in ./contact.ts
+ *   3. Everything else unset → the website hides whatever depends on that value.
+ * Nothing is invented: working hours, experience, warranty and ratings stay empty until confirmed.
  */
 import { BRANDS, EQUIPMENT_TYPES } from "@/lib/constants";
+import { VERIFIED_CONTACT } from "./contact";
 
 export const CLAIM_KEYS = [
   "professional_tv_repair",
@@ -72,32 +74,35 @@ const num = (v: string) => (v !== "" && Number.isFinite(Number(v)) ? Number(v) :
 export const ALL_TV_BRANDS: string[] = BRANDS.filter((b) => b !== "Other");
 export const ALL_EQUIPMENT: string[] = EQUIPMENT_TYPES.filter((e) => e !== "Other");
 
-/** Business details from NEXT_PUBLIC_* env vars (works on server and client). */
+/** Business details: NEXT_PUBLIC_* env vars over the confirmed contact details (server and client). */
 export function envBusiness(): Business {
-  const phone = env(process.env.NEXT_PUBLIC_BUSINESS_PHONE);
-  const phoneSecondary = env(process.env.NEXT_PUBLIC_BUSINESS_PHONE_SECONDARY);
+  const v = VERIFIED_CONTACT;
+  const envPhone = env(process.env.NEXT_PUBLIC_BUSINESS_PHONE);
+  const envPhoneSecondary = env(process.env.NEXT_PUBLIC_BUSINESS_PHONE_SECONDARY);
+  const phone = envPhone || v.phone;
+  const phoneSecondary = envPhoneSecondary || v.phoneSecondary;
   const years = env(process.env.NEXT_PUBLIC_YEARS_EXPERIENCE);
   return {
     name: "Veenus Electronics",
     logoUrl: "",
     phone,
-    phoneDisplay: env(process.env.NEXT_PUBLIC_BUSINESS_PHONE_DISPLAY) || phone,
+    phoneDisplay: env(process.env.NEXT_PUBLIC_BUSINESS_PHONE_DISPLAY) || envPhone || v.phoneDisplay,
     phoneSecondary,
-    phoneSecondaryDisplay: env(process.env.NEXT_PUBLIC_BUSINESS_PHONE_SECONDARY_DISPLAY) || phoneSecondary,
-    whatsapp: env(process.env.NEXT_PUBLIC_WHATSAPP_NUMBER).replace(/\D/g, ""),
-    whatsappSecondary: env(process.env.NEXT_PUBLIC_WHATSAPP_NUMBER_SECONDARY).replace(/\D/g, ""),
-    email: env(process.env.NEXT_PUBLIC_BUSINESS_EMAIL),
+    phoneSecondaryDisplay: env(process.env.NEXT_PUBLIC_BUSINESS_PHONE_SECONDARY_DISPLAY) || envPhoneSecondary || v.phoneSecondaryDisplay,
+    whatsapp: (env(process.env.NEXT_PUBLIC_WHATSAPP_NUMBER) || v.whatsapp).replace(/\D/g, ""),
+    whatsappSecondary: (env(process.env.NEXT_PUBLIC_WHATSAPP_NUMBER_SECONDARY) || v.whatsappSecondary).replace(/\D/g, ""),
+    email: env(process.env.NEXT_PUBLIC_BUSINESS_EMAIL) || v.email,
     address: {
-      doorNumber: env(process.env.NEXT_PUBLIC_BUSINESS_ADDRESS_DOOR),
-      street: env(process.env.NEXT_PUBLIC_BUSINESS_ADDRESS_STREET),
-      locality: env(process.env.NEXT_PUBLIC_BUSINESS_ADDRESS_LOCALITY),
-      city: env(process.env.NEXT_PUBLIC_BUSINESS_CITY),
-      state: env(process.env.NEXT_PUBLIC_BUSINESS_STATE),
-      postcode: env(process.env.NEXT_PUBLIC_BUSINESS_POSTCODE),
+      doorNumber: env(process.env.NEXT_PUBLIC_BUSINESS_ADDRESS_DOOR) || v.address.doorNumber,
+      street: env(process.env.NEXT_PUBLIC_BUSINESS_ADDRESS_STREET) || v.address.street,
+      locality: env(process.env.NEXT_PUBLIC_BUSINESS_ADDRESS_LOCALITY) || v.address.locality,
+      city: env(process.env.NEXT_PUBLIC_BUSINESS_CITY) || v.address.city,
+      state: env(process.env.NEXT_PUBLIC_BUSINESS_STATE) || v.address.state,
+      postcode: env(process.env.NEXT_PUBLIC_BUSINESS_POSTCODE) || v.address.postcode,
       country: "IN",
     },
     geo: { lat: num(env(process.env.NEXT_PUBLIC_BUSINESS_LAT)), lng: num(env(process.env.NEXT_PUBLIC_BUSINESS_LNG)) },
-    mapsUrl: env(process.env.NEXT_PUBLIC_GOOGLE_MAPS_URL),
+    mapsUrl: env(process.env.NEXT_PUBLIC_GOOGLE_MAPS_URL) || v.mapsUrl,
     reviewsUrl: env(process.env.NEXT_PUBLIC_GOOGLE_REVIEWS_URL),
     workingHours: env(process.env.NEXT_PUBLIC_WORKING_HOURS),
     yearsExperience: /^\d{1,2}$/.test(years) ? Number(years) : null,
@@ -352,24 +357,18 @@ export const PAGE_EQUIPMENT: Record<string, string> = {
   "/tv-repair/oled-tv-repair": "OLED TV",
   "/tv-repair/qled-tv-repair": "QLED TV",
   "/tv-repair/android-tv-repair": "Android TV",
-  "/electronics-repair/home-theatre-repair": "Home Theatre",
-  "/electronics-repair/speaker-repair": "Speaker",
-  "/electronics-repair/amplifier-repair": "Amplifier",
-  "/electronics-repair/projector-repair": "Projector",
-  "/electronics-repair/dvd-player-repair": "DVD Player",
-  "/electronics-repair/set-top-box-repair": "Set Top Box",
 };
 
 const BRAND_PAGES: Record<string, string> = {
-  "/tv-brand-repair/samsung-tv-repair": "Samsung",
-  "/tv-brand-repair/lg-tv-repair": "LG",
   "/tv-brand-repair/sony-tv-repair": "Sony",
-  "/tv-brand-repair/mi-tv-repair": "Xiaomi",
-  "/tv-brand-repair/oneplus-tv-repair": "OnePlus",
-  "/tv-brand-repair/tcl-tv-repair": "TCL",
-  "/tv-brand-repair/hisense-tv-repair": "Hisense",
+  "/tv-brand-repair/lg-tv-repair": "LG",
+  "/tv-brand-repair/samsung-tv-repair": "Samsung",
   "/tv-brand-repair/panasonic-tv-repair": "Panasonic",
+  "/tv-brand-repair/oneplus-tv-repair": "OnePlus",
+  "/tv-brand-repair/hisense-tv-repair": "Hisense",
+  "/tv-brand-repair/mi-tv-repair": "Xiaomi",
   "/tv-brand-repair/haier-tv-repair": "Haier",
+  "/tv-brand-repair/tcl-tv-repair": "TCL",
 };
 
 /** True if the page at `path` should be shown, given the supported equipment and brands. */

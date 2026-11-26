@@ -1,4 +1,5 @@
 import { CheckCircle2 } from "lucide-react";
+import { site } from "@/config/site";
 import { buildMetadata } from "@/lib/seo";
 import { getBusiness } from "@/lib/business";
 import { CtaBanner, PageHero } from "@/components/blocks";
@@ -7,7 +8,7 @@ import { Photo } from "@/components/Photo";
 export const generateMetadata = () =>
   buildMetadata({
     title: "About Us - TV Repair Specialists",
-    description: "About Veenus Electronics - a TV repair specialist for LED, LCD, Smart, OLED and QLED televisions, also repairing home theatre and audio equipment.",
+    description: "About Veenus Electronics - an independent TV repair specialist for LED, LCD, Smart, OLED and QLED televisions in Secunderabad.",
     path: "/about-us",
   });
 
@@ -29,10 +30,9 @@ export default async function AboutPage() {
             <h2 className="text-display-md">TV repair is what we do</h2>
             <div className="mt-6 space-y-4 text-[17px] leading-[1.75] text-slate-700">
               <p>
-                {b.name} is an independent repair service focused on televisions &mdash; LED, LCD, Smart, OLED and QLED TVs from the brands found in Indian homes. We also repair home theatres, speakers, amplifiers,
-                projectors and set top boxes.
+                {b.name} is an independent repair service that focuses exclusively on televisions &mdash; LED, LCD, Smart, OLED and QLED TVs from the brands found in Indian homes, in {site.primaryArea} and surrounding areas.
               </p>
-              {b.yearsExperience && <p>Our team has {b.yearsExperience}+ years of hands-on experience repairing televisions and electronics.</p>}
+              {b.yearsExperience && <p>Our team has {b.yearsExperience}+ years of hands-on experience repairing televisions.</p>}
             </div>
             <ul className="mt-8 space-y-4">
               {APPROACH.map((a) => (

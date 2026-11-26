@@ -33,20 +33,8 @@ export const mainNav: NavItem[] = [
       { label: "TV WiFi Not Working", href: "/tv-problems/tv-wifi-problem" },
     ],
   },
-  {
-    label: "Other Electronics",
-    href: "/electronics-repair",
-    viewAll: "All electronics repairs",
-    children: [
-      { label: "Home Theatre Repair", href: "/electronics-repair/home-theatre-repair" },
-      { label: "Speaker Repair", href: "/electronics-repair/speaker-repair" },
-      { label: "Amplifier Repair", href: "/electronics-repair/amplifier-repair" },
-      { label: "Projector Repair", href: "/electronics-repair/projector-repair" },
-      { label: "DVD Player Repair", href: "/electronics-repair/dvd-player-repair" },
-      { label: "Set Top Box Repair", href: "/electronics-repair/set-top-box-repair" },
-    ],
-  },
   { label: "Brands We Repair", href: "/tv-brand-repair" },
+  { label: "Service Areas", href: "/service-areas" },
   { label: "About Us", href: "/about-us" },
   { label: "Contact Us", href: "/contact-us" },
 ];

@@ -2,9 +2,10 @@ import Link from "next/link";
 import { ClipboardList, ExternalLink, MapPin, MessageSquareQuote, Navigation, PhoneCall, Search, Wrench } from "lucide-react";
 import { fullAddress, hasAddress, hasGeo, mapsSearchUrl } from "@/config/business";
 import { getBusiness } from "@/lib/business";
-import { brands } from "@/content/brands";
+import { brandDirectory } from "@/content/brands";
 import { reviews } from "@/content/reviews";
 import { getServiceAreas } from "@/lib/data";
+import { ServiceAreaList } from "./ServiceAreaList";
 
 /* ---------------- How it works ---------------- */
 export const HOW_IT_WORKS = [
@@ -42,21 +43,36 @@ export function HowItWorksSteps({ tone = "dark" }: { tone?: "dark" | "light" }) 
 /* ---------------- Brand grid ---------------- */
 export async function BrandGrid({ showNotice = true }: { showNotice?: boolean }) {
   const business = await getBusiness();
-  const list = brands.filter((x) => business.brands.includes(x.brand));
+  const list = brandDirectory(business.brands);
+  const tile =
+    "group flex h-24 flex-col items-center justify-center gap-1.5 rounded-2xl border bg-white px-2 text-center transition-all hover:-translate-y-0.5 hover:border-accent hover:shadow-card-hover";
+  const name = "font-display text-[21px] font-extrabold leading-none tracking-tight text-brand-800 lg:text-[23px]";
+  const note = "text-[11.5px] font-semibold uppercase tracking-[0.12em]";
+  const withoutPage = list.filter((b) => !b.page).map((b) => b.name);
   return (
     <div>
-      <ul className="grid grid-cols-3 gap-px overflow-hidden rounded-2xl border border-brand-100 bg-brand-100 lg:grid-cols-9">
+      <ul className="grid grid-cols-2 gap-3 md:grid-cols-5 lg:gap-4" aria-label="TV brands">
         {list.map((b) => (
-          <li key={b.slug} className="bg-white">
-            <Link
-              href={`/tv-brand-repair/${b.slug}`}
-              className="flex h-20 items-center justify-center px-2 text-center font-display text-[16px] font-bold tracking-tight text-brand-700 transition-colors hover:bg-brand-50 hover:text-accent-600 sm:text-[17px]"
-            >
-              {b.brand}
-            </Link>
+          <li key={b.name}>
+            {b.page ? (
+              <Link href={`/tv-brand-repair/${b.page.slug}`} className={`${tile} border-brand-100`}>
+                <span className={`${name} group-hover:text-accent-600`}>{b.name}</span>
+                <span className={`${note} text-ink-muted`}>TV repair</span>
+              </Link>
+            ) : (
+              <Link href="/contact-us" className={`${tile} border-dashed border-brand-300`}>
+                <span className={`${name} group-hover:text-accent-600`}>{b.name}</span>
+                <span className={`${note} text-accent-600`}>Contact us</span>
+              </Link>
+            )}
           </li>
         ))}
       </ul>
+      {withoutPage.length > 0 && (
+        <p className="mt-4 text-[14px] text-ink-muted">
+          {withoutPage.join(", ")}: no separate repair page yet &mdash; contact us with your TV model number.
+        </p>
+      )}
       {showNotice && (
         <p className="mt-4 text-[13px] text-ink-muted">
           Independent repair service &mdash; not an authorised service centre of any manufacturer. Brand names belong to their owners.
@@ -114,17 +130,13 @@ export async function ReviewsBlock() {
 }
 
 /* ---------------- Service areas + map ---------------- */
-export async function ServiceAreasBlock({ showHeading = false }: { showHeading?: boolean }) {
+export async function ServiceAreasBlock({ showHeading = false, showWorkshop = true }: { showHeading?: boolean; showWorkshop?: boolean }) {
   const [areas, b] = await Promise.all([getServiceAreas(), getBusiness()]);
-  const byCity = areas.reduce<Record<string, string[]>>((acc, a) => {
-    (acc[a.city] ??= []).push(a.area_name);
-    return acc;
-  }, {});
   const hasMapEmbed = hasGeo(b);
 
   return (
     <div className={`grid gap-6 ${hasMapEmbed ? "lg:grid-cols-2" : ""}`}>
-      <div className="card p-6 sm:p-8">
+      <div className="card p-4 sm:p-8">
         {showHeading && <h2 className="mb-5 text-[22px]">Areas we serve</h2>}
         {areas.length === 0 ? (
           <p className="leading-relaxed text-slate-700">
@@ -135,22 +147,9 @@ export async function ServiceAreasBlock({ showHeading = false }: { showHeading?:
             or send an enquiry with your locality and we will confirm whether we can help.
           </p>
         ) : (
-          <div className="space-y-5">
-            {Object.entries(byCity).map(([city, list]) => (
-              <div key={city}>
-                <p className="mb-2.5 text-[13px] font-semibold uppercase tracking-[0.12em] text-ink-muted">{city}</p>
-                <ul className="flex flex-wrap gap-2">
-                  {list.map((a) => (
-                    <li key={a} className="rounded-full border border-brand-100 bg-brand-50 px-3.5 py-1.5 text-[14px] font-medium text-brand-800">
-                      {a}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
+          <ServiceAreaList areas={areas} className={hasMapEmbed ? "grid-cols-2 sm:grid-cols-3" : undefined} />
         )}
-        {hasAddress(b) && (
+        {showWorkshop && hasAddress(b) && (
           <div className="mt-6 flex items-start gap-3 border-t border-brand-100 pt-6 text-[15px] text-slate-700">
             <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-accent-600" aria-hidden />
             <div>

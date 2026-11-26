@@ -3,7 +3,6 @@ import assert from "node:assert/strict";
 import { getGeneralFaqs } from "../../src/content/faqs";
 import { brands } from "../../src/content/brands";
 import { tvProblems } from "../../src/content/tv-problems";
-import { electronics } from "../../src/content/electronics";
 import { tvServices } from "../../src/content/tv-services";
 import { legal } from "../../src/config/legal";
 import { trustItems, whyChooseItems } from "../../src/config/claims";
@@ -47,14 +46,6 @@ describe("Public website content integrity", () => {
     }
   });
 
-  it("all 6 other electronics categories have proper descriptions", () => {
-    assert.equal(electronics.length, 6);
-    for (const e of electronics) {
-      assert.ok(e.title.length > 0);
-      assert.ok(e.summary.length > 10);
-      assert.ok(e.sections.length >= 1);
-    }
-  });
 });
 
 describe("Legal and compliance configuration", () => {

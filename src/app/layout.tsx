@@ -19,7 +19,7 @@ export async function generateMetadata(): Promise<Metadata> {
     template: `%s | ${b.name}`,
   },
   description:
-    "Veenus Electronics - expert LED, LCD, Smart, OLED and QLED TV repair, plus home theatre, speaker, amplifier, projector and set top box repairs. Call, WhatsApp or book a repair.",
+    "Veenus Electronics - LED, LCD, Smart, OLED and QLED TV repair in Secunderabad and surrounding areas. Call, WhatsApp or book a TV repair.",
   applicationName: b.name,
   formatDetection: { telephone: false },
   verification: site.gscVerification ? { google: site.gscVerification } : undefined,

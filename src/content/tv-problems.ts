@@ -429,7 +429,7 @@ export const tvProblems: LandingPage[] = [
         a: "Often yes, if the rest of the HDMI circuit is undamaged. If the port's controller chip is damaged, the main board may need repair or replacement.",
       },
     ],
-    related: ["/tv-repair/4k-tv-repair", "/tv-problems/tv-motherboard-repair", "/electronics-repair/home-theatre-repair"],
+    related: ["/tv-repair/4k-tv-repair", "/tv-problems/tv-motherboard-repair", "/tv-repair/smart-tv-repair"],
     prefill: { problem: "Other" },
   },
   {

@@ -80,7 +80,7 @@ test.describe("screenshots", () => {
     ["home", "/"],
     ["tv-repair", "/tv-repair"],
     ["tv-problems", "/tv-problems"],
-    ["electronics-repair", "/electronics-repair"],
+    ["service-areas", "/service-areas"],
     ["tv-brand-repair", "/tv-brand-repair"],
     ["about-us", "/about-us"],
     ["contact-us", "/contact-us"],

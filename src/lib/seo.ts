@@ -6,7 +6,7 @@ type Args = {
   title: string;
   description: string;
   path: string;
-  /** Append the configured city to the title for local SEO (only when a city is set). */
+  /** Append the primary service area to the title for local SEO. */
   localise?: boolean;
   noindex?: boolean;
   type?: "website" | "article";
@@ -15,8 +15,8 @@ type Args = {
 /** Builds page metadata. Server-only (reads business settings for the city and name). */
 export async function buildMetadata({ title, description, path, localise = true, noindex = false, type = "website" }: Args): Promise<Metadata> {
   const b = await getBusiness();
-  const city = b.address.city;
-  const fullTitle = localise && city && !title.includes(city) ? `${title} in ${city}` : title;
+  const area = site.primaryArea;
+  const fullTitle = localise && !title.includes(area) ? `${title} in ${area}` : title;
   const url = absoluteUrl(path);
   return {
     title: fullTitle,

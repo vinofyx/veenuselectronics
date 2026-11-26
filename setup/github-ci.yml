@@ -24,11 +24,7 @@ jobs:
       NEXT_TELEMETRY_DISABLED: "1"
       NEXT_PUBLIC_SITE_URL: https://ci.veenus.invalid
       RATE_LIMIT_SALT: ci-only-salt-not-secret
-      # ---- CI TEST FIXTURES (not real business details; used only so the Call/WhatsApp
-      # ---- buttons render and their links can be tested. Never used in production.)
-      NEXT_PUBLIC_BUSINESS_PHONE: "+919000000000"
-      NEXT_PUBLIC_BUSINESS_PHONE_DISPLAY: "+91 90000 00000"
-      NEXT_PUBLIC_WHATSAPP_NUMBER: "919000000000"
+      # Contact details come from src/config/contact.ts, so tests check the real published numbers.
       # ---- Optional TEST Supabase project (never production) for backend e2e tests ----
       NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.TEST_SUPABASE_URL }}
       NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.TEST_SUPABASE_ANON_KEY }}

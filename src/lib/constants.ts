@@ -7,25 +7,21 @@ export const EQUIPMENT_TYPES = [
   "OLED TV",
   "QLED TV",
   "Android TV",
-  "Home Theatre",
-  "Speaker",
-  "Amplifier",
-  "Projector",
-  "Set Top Box",
-  "DVD Player",
   "Other",
 ] as const;
 
+/** TV brands in the client's display order. Every brand list on the site follows this order. */
 export const BRANDS = [
-  "Samsung",
-  "LG",
   "Sony",
-  "Xiaomi",
-  "OnePlus",
-  "TCL",
-  "Hisense",
+  "LG",
+  "Samsung",
   "Panasonic",
+  "OnePlus",
+  "Vu",
+  "Hisense",
+  "Xiaomi",
   "Haier",
+  "TCL",
   "Other",
 ] as const;
 

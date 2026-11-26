@@ -1,6 +1,7 @@
-import { Home, Truck, Wrench } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, Home, Truck, Wrench } from "lucide-react";
 import { buildMetadata } from "@/lib/seo";
-import { inCity } from "@/config/business";
+import { site } from "@/config/site";
 import { getBusiness } from "@/lib/business";
 import { CtaBanner, PageHero, SectionHeading } from "@/components/blocks";
 import { ServiceAreasBlock } from "@/components/sections";
@@ -9,10 +10,19 @@ export const revalidate = 3600;
 
 export const generateMetadata = () =>
   buildMetadata({
-    title: "Service Areas - TV Repair Near You",
-    description: "Areas served by Veenus Electronics for TV repair home visits, pickup and workshop repair. Check if we cover your locality.",
+    title: "TV Repair Service Areas in Secunderabad",
+    description: "TV repair in Secunderabad, Karkhana, Tirumalagiri, Alwal, Suchitra, Kompally, Bowenpally, ECIL, Sainikpuri and other nearby localities.",
     path: "/service-areas",
   });
+
+const REPAIR_LINKS = [
+  { label: "LED TV Repair", href: "/tv-repair/led-tv-repair" },
+  { label: "Smart TV Repair", href: "/tv-repair/smart-tv-repair" },
+  { label: "OLED TV Repair", href: "/tv-repair/oled-tv-repair" },
+  { label: "All TV repair services", href: "/tv-repair" },
+  { label: "TV brands we repair", href: "/tv-brand-repair" },
+  { label: "Contact us", href: "/contact-us" },
+];
 
 export default async function ServiceAreasPage() {
   const b = await getBusiness();
@@ -24,15 +34,29 @@ export default async function ServiceAreasPage() {
   return (
     <>
       <PageHero
-        title={`TV Repair Service Areas${inCity(b)}`}
+        title={`TV Repair Service Areas in ${site.primaryArea}`}
         eyebrow="Where we work"
         icon="home"
-        intro="The localities we currently serve. Not listed? Call or WhatsApp and we will confirm."
+        intro="The localities we serve in and around Secunderabad. Visit options and timing are confirmed when you contact us."
+        showCtas
         breadcrumbs={[{ name: "Service Areas", href: "/service-areas" }]}
       />
       <section className="section">
         <div className="container">
+          <SectionHeading title="Localities we serve" intro="Not listed? Call or WhatsApp us with your locality and we will confirm." />
           <ServiceAreasBlock />
+          <ul className="mt-8 flex flex-wrap gap-2.5" aria-label="Related pages">
+            {REPAIR_LINKS.map((l) => (
+              <li key={l.href}>
+                <Link
+                  href={l.href}
+                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-brand-200 bg-white px-4 text-[14.5px] font-medium text-brand-800 transition-colors hover:border-accent hover:text-accent-600"
+                >
+                  {l.label} <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
       {modes.length > 0 && (

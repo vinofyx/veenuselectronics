@@ -40,9 +40,5 @@ export function getGeneralFaqs(b: Business): Faq[] {
     q: "Is a cracked TV screen repairable?",
     a: "A physically cracked panel cannot be repaired - it has to be replaced. Panel replacement is often expensive, sometimes close to the price of a new TV, and depends on availability. We will tell you honestly whether it is worthwhile.",
   },
-  {
-    q: "Do you repair devices other than TVs?",
-    a: "Yes - home theatre systems, soundbars, speakers, amplifiers, projectors, DVD players and set top boxes. TV repair is our main speciality.",
-  },
 ];
 }
