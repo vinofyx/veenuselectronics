@@ -18,7 +18,7 @@ export function Logo({ tone = "dark", className = "", priority = false }: { tone
         height={176}
         priority={priority}
         sizes="180px"
-        className="h-10 w-auto transition-opacity duration-200 group-hover:opacity-90 lg:h-11"
+        className="h-10 w-auto aspect-[679/176] transition-opacity duration-200 group-hover:opacity-90 lg:h-11"
       />
     </Link>
   );

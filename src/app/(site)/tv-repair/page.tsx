@@ -22,7 +22,7 @@ export default async function TvRepairIndex() {
         eyebrow="Our speciality"
         intro="Choose your TV type to see the faults we repair and how we diagnose them."
         breadcrumbs={[{ name: "TV Repair", href: "/tv-repair" }]}
-        photo="smartTv"
+        photo="workshopTv"
       />
       <section className="section">
         <div className="container grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

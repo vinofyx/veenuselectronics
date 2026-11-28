@@ -48,7 +48,7 @@ export default async function AboutPage() {
             <p className="mt-8 text-[13.5px] text-ink-muted">We are not an authorised service centre of any TV manufacturer.</p>
           </div>
           <div className="relative aspect-[4/5] overflow-hidden rounded-[28px] bg-brand-800 sm:aspect-[5/4] lg:aspect-[4/5]">
-            <Photo name="soldering" width={600} height={750} sizes="(min-width:1024px) 45vw, 100vw" />
+            <Photo name="workshopTv" width={600} height={750} sizes="(min-width:1024px) 45vw, 100vw" />
           </div>
         </div>
       </section>
