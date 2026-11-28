@@ -1,5 +1,5 @@
 /**
- * Photography used across the site.
+ * Photos and workshop imagery used across the site.
  *
  * Stored locally in /public/images/photos as responsive AVIF + WebP files.
  * `workshopTv` was supplied by the client. All other photos are free-licence images from
