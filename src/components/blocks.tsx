@@ -110,9 +110,9 @@ export function PageHero({
           </div>
           {aside ??
             (photo && (
-              <div className="relative hidden lg:block">
-                <div className="relative aspect-[5/4] overflow-hidden rounded-3xl ring-1 ring-white/10">
-                  <Photo name={photo} width={620} height={496} priority lazyWhenHidden alt={photoAlt} sizes="(min-width:1024px) 40vw, 1px" />
+              <div className="relative mt-8 lg:mt-0">
+                <div className="relative aspect-[16/10] sm:aspect-[5/4] overflow-hidden rounded-3xl ring-1 ring-white/10">
+                  <Photo name={photo} width={620} height={496} priority alt={photoAlt} sizes="(min-width:1024px) 40vw, 100vw" />
                   <div className="absolute inset-0 bg-gradient-to-t from-brand-950/70 via-brand-950/10 to-transparent" aria-hidden />
                 </div>
                 <div className="absolute -bottom-px -left-px h-16 w-16 rounded-bl-3xl border-b-2 border-l-2 border-accent" aria-hidden />

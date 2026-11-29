@@ -47,8 +47,21 @@ export default async function AboutPage() {
             </ul>
             <p className="mt-8 text-[13.5px] text-ink-muted">We are not an authorised service centre of any TV manufacturer.</p>
           </div>
-          <div className="relative aspect-[4/5] overflow-hidden rounded-[28px] bg-brand-800 sm:aspect-[5/4] lg:aspect-[4/5]">
-            <Photo name="workshopTv" width={600} height={750} sizes="(min-width:1024px) 45vw, 100vw" />
+          <div className="flex flex-col gap-4">
+            <div className="relative aspect-[16/10] overflow-hidden rounded-[24px] bg-brand-800 shadow-card">
+              <Photo name="workshopTv" width={640} height={400} priority sizes="(min-width:1024px) 45vw, 100vw" />
+            </div>
+            <div className="grid grid-cols-2 gap-4">
+              <div className="relative aspect-[16/10] overflow-hidden rounded-[18px] bg-brand-800 shadow-sm">
+                <Photo name="technicianPanelRepair" width={320} height={200} sizes="(min-width:1024px) 22vw, 50vw" />
+              </div>
+              <div className="relative aspect-[16/10] overflow-hidden rounded-[18px] bg-brand-800 shadow-sm">
+                <Photo name="tvBoardDiagnostics" width={320} height={200} sizes="(min-width:1024px) 22vw, 50vw" />
+              </div>
+            </div>
+            <p className="mt-1 text-center text-[13px] text-ink-muted">
+              Veenus TV workshop facility &mdash; panel testing, component diagnostics, and bench repairs
+            </p>
           </div>
         </div>
       </section>

@@ -14,7 +14,14 @@ export default async function HowItWorksPage() {
   const b = await getBusiness();
   return (
     <>
-      <PageHero title="How It Works" eyebrow="Our repair process" intro="Four simple steps - and nothing is repaired without your approval." breadcrumbs={[{ name: "How It Works", href: "/how-it-works" }]} size="compact" />
+      <PageHero
+        title="How It Works"
+        eyebrow="Our repair process"
+        intro="Four simple steps - and nothing is repaired without your approval."
+        breadcrumbs={[{ name: "How It Works", href: "/how-it-works" }]}
+        photo="circuitSolderingBench"
+        size="compact"
+      />
       <section className="section">
         <div className="container">
           <HowItWorksSteps />

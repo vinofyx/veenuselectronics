@@ -8,7 +8,7 @@ import { brands } from "@/content/brands";
 import { serviceSchema } from "@/lib/schema";
 import { getBusiness } from "@/lib/business";
 import { isPathOffered } from "@/config/business";
-import { photoForPath, type PhotoKey } from "@/config/images";
+import { photoForPath } from "@/config/images";
 import { FaqList, PageHero } from "./blocks";
 import { CallButton, WhatsAppButton } from "./CtaButtons";
 import { JsonLd } from "./JsonLd";
@@ -31,12 +31,6 @@ const EYEBROW: Record<LandingVariant, string> = {
   service: "TV repair",
   problem: "TV problem",
   brand: "Brand repair",
-};
-
-const FALLBACK_PHOTO: Record<LandingVariant, PhotoKey> = {
-  service: "livingRoomTv",
-  problem: "boardRepair",
-  brand: "modernTv",
 };
 
 type Props = {
@@ -67,7 +61,7 @@ export async function LandingTemplate({ page, basePath, breadcrumbs, variant = "
         intro={page.summary}
         breadcrumbs={breadcrumbs}
         eyebrow={EYEBROW[variant]}
-        photo={variant === "brand" ? undefined : photoForPath(path, FALLBACK_PHOTO[variant])}
+        photo={variant === "brand" ? undefined : photoForPath(path)}
         showCtas={false}
       />
 
@@ -137,13 +131,33 @@ export async function LandingTemplate({ page, basePath, breadcrumbs, variant = "
 
           {/* One booking CTA per page */}
           <aside id="enquiry" className="scroll-mt-28 lg:sticky lg:top-24 lg:self-start">
-            <div className="rounded-2xl bg-brand-900 p-7 text-white">
-              <h2 className="text-[20px] text-white">{formTitle ?? (/repair$/i.test(page.label) ? `Book ${page.label}` : `Book ${page.label} repair`)}</h2>
-              <p className="mt-2 text-[14.5px] leading-relaxed text-brand-200">Tell us your TV brand, model and the problem. We&apos;ll explain the fault and the estimate before any work.</p>
+            <div className="relative overflow-hidden rounded-2xl bg-brand-900 p-7 text-white shadow-float ring-1 ring-white/10">
+              <div className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-accent via-accent-400 to-brand-500" aria-hidden />
+              <div className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-accent-300">
+                Direct Technician Consultation
+              </div>
+              <h2 className="mt-3 text-[20px] font-display font-bold text-white">
+                {formTitle ?? (/repair$/i.test(page.label) ? `Book ${page.label}` : `Book ${page.label} repair`)}
+              </h2>
+              <p className="mt-2 text-[14px] leading-relaxed text-brand-200">
+                Tell us your TV brand, model and the problem. We&apos;ll explain the fault and the estimate before any work.
+              </p>
               <div className="mt-6 space-y-2.5">
                 <CallButton className="w-full" variant="onDark" label="Call Now" />
                 <WhatsAppButton className="w-full" booking label="Book on WhatsApp" />
               </div>
+
+              <div className="mt-5 border-t border-white/10 pt-4 text-[12.5px] text-brand-300 space-y-1.5">
+                <p className="flex items-center gap-1.5">
+                  <Check className="h-3.5 w-3.5 text-accent" aria-hidden />
+                  <span>Doorstep visit across Secunderabad</span>
+                </p>
+                <p className="flex items-center gap-1.5">
+                  <Check className="h-3.5 w-3.5 text-accent" aria-hidden />
+                  <span>Estimate approval before repair begins</span>
+                </p>
+              </div>
+
               <Link href="/book-repair" className="mt-4 flex min-h-[44px] items-center justify-center gap-1.5 text-[14px] font-semibold text-accent-300 hover:text-accent-200">
                 More booking options <ArrowRight className="h-4 w-4" aria-hidden />
               </Link>
