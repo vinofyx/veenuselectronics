@@ -18,12 +18,12 @@ export const VERIFIED_CONTACT = {
   whatsappSecondary: "916300985787",
   email: "n.vikram1086@gmail.com",
   address: {
-    doorNumber: "Door No. 8-08-007",
+    doorNumber: "Door number 8-08-007",
     street: "Doventon Road",
     locality: "Bollaram",
     city: "Hyderabad",
     state: "Telangana",
     postcode: "500010",
   },
-  mapsUrl: "https://www.google.com/maps/search/?api=1&query=Door+No.+8-08-007%2C+Doventon+Road%2C+Bollaram%2C+PIN+500010%2C+India",
+  mapsUrl: "https://www.google.com/maps/search/?api=1&query=Door+number+8-08-007%2C+Doventon+Road%2C+Bollaram%2C+PIN+500010%2C+India",
 } as const;

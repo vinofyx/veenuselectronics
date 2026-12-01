@@ -63,7 +63,7 @@ test.describe("homepage hero", () => {
     const hero = page.locator("main section").first();
     const img = hero.locator("img");
     await expect(img).toHaveCount(1);
-    await expect(img).toHaveAttribute("src", /veenus-workshop-smart-tv/);
+    await expect(img).toHaveAttribute("src", /veenus-workshop-smart-tv-v2/);
     await expect.poll(() => img.evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth > 0)).toBe(true);
     const box = (await img.boundingBox())!;
     const { width } = page.viewportSize()!;
@@ -113,7 +113,7 @@ test.describe("contact page", () => {
   test("email, address and all 15 areas are shown; no working hours are invented", async ({ page }) => {
     await page.goto("/contact-us");
     await expect(page.locator('main a[href^="mailto:"]')).toBeVisible();
-    await expect(page.locator("main").getByText("Door No. 8-08-007, Doventon Road, Bollaram, PIN 500010, India")).toBeVisible();
+    await expect(page.locator("main").getByText(/Door (number|No\.) 8-08-007, Doventon Road, Bollaram, PIN 500010, India/)).toBeVisible();
     await expect(page.locator("main").getByRole("list", { name: "Service areas" }).getByRole("listitem")).toHaveText(AREAS);
     await expect(page.locator("main").getByText("Working hours")).toHaveCount(0);
   });

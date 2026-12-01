@@ -25,7 +25,7 @@ test.describe("Premium Website Redesign Verification & Screenshots", () => {
     await expect(hero).toBeVisible();
     await expect(page.locator("h1")).toContainText("Professional TV Repair");
     await expect(page.locator("h1")).toContainText("Secunderabad");
-    const heroTvImg = hero.locator('img[src*="veenus-workshop-smart-tv"]');
+    const heroTvImg = hero.locator('img[src*="veenus-workshop-smart-tv-v2"]');
     await expect(heroTvImg).toBeVisible();
     const heroImgLoaded = await heroTvImg.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0);
     expect(heroImgLoaded).toBe(true);
