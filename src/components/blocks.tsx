@@ -2,7 +2,7 @@ import Link from "next/link";
 import { AlertTriangle, ArrowRight, ArrowUpRight, CheckCircle2, ChevronRight, Info, Plus } from "lucide-react";
 import type { ReactNode } from "react";
 import type { Faq, IconKey } from "@/content/types";
-import type { PhotoKey } from "@/config/images";
+import { photos, type Photo as PhotoMeta, type PhotoKey } from "@/config/images";
 import { breadcrumbSchema, faqSchema } from "@/lib/schema";
 import { CtaGroup } from "./CtaButtons";
 import { Icon } from "./Icon";
@@ -72,6 +72,8 @@ export function PageHero({
   size?: "default" | "compact";
 }) {
   const hasSide = Boolean(photo || aside);
+  const photoMeta: PhotoMeta | undefined = photo ? photos[photo] : undefined;
+  const fullFrame = Boolean(photoMeta?.fullFrame);
   return (
     <section className="relative isolate overflow-hidden bg-brand-900 text-white">
       <div className="pointer-events-none absolute inset-0 -z-10 tech-grid [mask-image:linear-gradient(to_bottom,black,transparent_85%)]" aria-hidden />
@@ -111,8 +113,8 @@ export function PageHero({
           {aside ??
             (photo && (
               <div className="relative mt-8 lg:mt-0">
-                <div className="relative aspect-[16/10] sm:aspect-[5/4] overflow-hidden rounded-3xl ring-1 ring-white/10">
-                  <Photo name={photo} width={620} height={496} priority alt={photoAlt} sizes="(min-width:1024px) 40vw, 100vw" />
+                <div className={`relative ${fullFrame ? "aspect-[16/9]" : "aspect-[16/10] sm:aspect-[5/4]"} overflow-hidden rounded-3xl ring-1 ring-white/10`}>
+                  <Photo name={photo} width={fullFrame ? 800 : 620} height={fullFrame ? 450 : 496} priority alt={photoAlt} sizes="(min-width:1024px) 40vw, 100vw" />
                   <div className="absolute inset-0 bg-gradient-to-t from-brand-950/70 via-brand-950/10 to-transparent" aria-hidden />
                 </div>
                 <div className="absolute -bottom-px -left-px h-16 w-16 rounded-bl-3xl border-b-2 border-l-2 border-accent" aria-hidden />

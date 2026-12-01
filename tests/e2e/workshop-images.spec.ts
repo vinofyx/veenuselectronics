@@ -12,12 +12,14 @@ test.describe("Workshop images delivery and browser rendering", () => {
 
   test("workshop image asset files return HTTP 200", async ({ request }) => {
     const files = [
-      "veenus-workshop-smart-tv-480.avif",
-      "veenus-workshop-smart-tv-480.webp",
-      "veenus-workshop-smart-tv-768.avif",
-      "veenus-workshop-smart-tv-768.webp",
-      "veenus-workshop-smart-tv-1156.avif",
-      "veenus-workshop-smart-tv-1156.webp",
+      "veenus-workshop-smart-tv-v2-480.avif",
+      "veenus-workshop-smart-tv-v2-480.webp",
+      "veenus-workshop-smart-tv-v2-768.avif",
+      "veenus-workshop-smart-tv-v2-768.webp",
+      "veenus-workshop-smart-tv-v2-1156.avif",
+      "veenus-workshop-smart-tv-v2-1156.webp",
+      "veenus-workshop-smart-tv-v2-1600.avif",
+      "veenus-workshop-smart-tv-v2-1600.webp",
     ];
     for (const file of files) {
       const res = await request.get(`/images/photos/${file}`);
@@ -32,7 +34,7 @@ test.describe("Workshop images delivery and browser rendering", () => {
     await page.goto("/");
     await page.waitForLoadState("networkidle");
 
-    const heroImg = page.locator('img[src*="veenus-workshop-smart-tv"]').first();
+    const heroImg = page.locator('img[src*="veenus-workshop-smart-tv-v2"]').first();
     await expect(heroImg).toBeVisible();
 
     const isLoaded = await heroImg.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0);
@@ -56,7 +58,7 @@ test.describe("Workshop images delivery and browser rendering", () => {
     await page.goto("/about-us");
     await page.waitForLoadState("networkidle");
 
-    const workshopImg = page.locator('img[src*="veenus-workshop-smart-tv"]').first();
+    const workshopImg = page.locator('img[src*="veenus-workshop-smart-tv-v2"]').first();
     await expect(workshopImg).toBeVisible();
 
     const isLoaded = await workshopImg.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0);
@@ -80,7 +82,7 @@ test.describe("Workshop images delivery and browser rendering", () => {
     await page.goto("/tv-repair");
     await page.waitForLoadState("networkidle");
 
-    const workshopImg = page.locator('img[src*="veenus-workshop-smart-tv"]').first();
+    const workshopImg = page.locator('img[src*="veenus-workshop-smart-tv-v2"]').first();
     await expect(workshopImg).toBeVisible();
 
     const isLoaded = await workshopImg.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0);

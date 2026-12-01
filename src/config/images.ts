@@ -10,13 +10,21 @@
  * To use your own workshop photo: export it as <name>-480/-768/-1080/-1440 .webp and .avif
  * into /public/images/photos and point `file` below at <name>.
  */
-export type Photo = { file: string; alt: string; width: number; height: number; widths: number[] };
+export type Photo = {
+  file: string;
+  alt: string;
+  width: number;
+  height: number;
+  widths: number[];
+  /** Show the whole 16:9 frame in the inner-page hero instead of cropping it to the default box. */
+  fullFrame?: boolean;
+};
 
 const W = [480, 768, 1080, 1440];
 
 export const photos = {
   /** Client-supplied photo: a smart TV powered on, on a workshop bench. Used as the homepage hero. */
-  workshopTv: { file: "veenus-workshop-smart-tv", width: 1024, height: 576, widths: [480, 768, 1156], alt: "Smart TV powered on and showing the Google TV start-up screen on a repair workshop bench" },
+  workshopTv: { file: "veenus-workshop-smart-tv-v2", width: 1600, height: 900, widths: [480, 768, 1156, 1600], fullFrame: true, alt: "Smart TV powered on and showing the Google TV start-up screen on a repair workshop bench" },
   /** Technician inspecting and repairing an LED / Smart TV display panel on the workshop workbench. */
   technicianPanelRepair: { file: "tv-technician-panel-repair", width: 1024, height: 576, widths: [480, 768, 1024], alt: "Technician inspecting and repairing a flat-screen television display at the workshop workbench" },
   /** Television chassis opened on repair bench showing motherboard, power supply board, and multimeters. */
@@ -29,8 +37,8 @@ export const photos = {
   soldering: { file: "circuit-board-soldering", width: 1440, height: 961, widths: W, alt: "Close-up of a technician soldering components on a circuit board" },
   /** Hands working inside an electronic device. */
   componentWork: { file: "technician-electronic-components", width: 1440, height: 960, widths: W, alt: "Technician's hands working on electronic components inside a device" },
-  /** Smart TV home screen on a TV stand. */
-  smartTv: { file: "smart-tv-home-screen", width: 1440, height: 960, widths: W, alt: "Smart TV showing its home screen on a media unit" },
+  /** Smart TV powered on and showing Google TV interface. */
+  smartTv: { file: "veenus-workshop-smart-tv-v2", width: 1600, height: 900, widths: [480, 768, 1156, 1600], fullFrame: true, alt: "Smart TV powered on with Google TV interface on workshop bench" },
   /** Flat-screen TV in a living room with shelves. */
   livingRoomTv: { file: "led-tv-living-room", width: 1440, height: 960, widths: W, alt: "Flat-screen television in a living room" },
   /** Hand with a TV remote in front of a TV. */
