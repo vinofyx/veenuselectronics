@@ -70,7 +70,7 @@ export async function Footer() {
 
         <FooterCol className="lg:col-span-2" title="TV Repair" links={tvLinks} />
         <FooterCol className="lg:col-span-2" title="TV Problems" links={problemLinks} more={{ label: "All TV problems", href: "/tv-problems" }} />
-        <FooterCol className="lg:col-span-2" title="TV Brands" links={brandLinks} />
+        <FooterCol className="lg:col-span-2" title="TV BRANDS (Independent Repair for All Listed Makes)" links={brandLinks} />
         <FooterCol className="lg:col-span-2" title="Company" links={footerLinks.company} />
       </div>
 

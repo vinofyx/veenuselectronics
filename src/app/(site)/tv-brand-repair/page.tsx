@@ -20,7 +20,7 @@ export default async function BrandsIndex() {
   return (
     <>
       <PageHero
-        title="TV Brands We Repair"
+        title="TV BRANDS (Independent Repair for All Listed Makes)"
         eyebrow="Independent multi-brand repair"
         icon="tv"
         intro="We repair televisions from the major brands sold in India as an independent repair service - we are not an authorised service centre of any manufacturer."

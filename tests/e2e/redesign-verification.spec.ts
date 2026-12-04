@@ -54,7 +54,7 @@ test.describe("Premium Website Redesign Verification & Screenshots", () => {
     }
 
     // 7. TV Brands We Repair
-    await expect(page.getByRole("heading", { name: "TV Brands We Repair", exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "TV BRANDS (Independent Repair for All Listed Makes)", exact: true })).toBeVisible();
     const expectedBrands = ["Sony", "LG", "Samsung", "Panasonic", "OnePlus", "Vu", "Hisense", "Xiaomi", "Haier", "TCL"];
     for (const brand of expectedBrands) {
       await expect(page.locator(`ul[aria-label="TV brands"] >> text=${brand}`)).toBeVisible();
