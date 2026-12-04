@@ -59,7 +59,7 @@ test.describe("navigation", () => {
       await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Brands We Repair" }).click();
     }
     await expect(page).toHaveURL(/\/tv-brand-repair$/);
-    await expect(page.locator("h1")).toHaveText(/TV Brands We Repair/);
+    await expect(page.locator("h1")).toHaveText(/TV BRANDS \(Independent Repair for All Listed Makes\)/);
   });
 
   test("every link on the homepage resolves (no 404s)", async ({ page, request }) => {

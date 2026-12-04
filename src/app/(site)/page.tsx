@@ -258,7 +258,7 @@ export default async function HomePage() {
         <div className="container">
           <SectionHeading
             eyebrow="Multi-Brand Support"
-            title="TV Brands We Repair"
+            title="TV BRANDS (Independent Repair for All Listed Makes)"
             intro="Independent servicing for leading television brands. Our technicians carry diagnostic equipment suitable for all major circuit designs."
             action={{ label: "All TV brands", href: "/tv-brand-repair" }}
           />

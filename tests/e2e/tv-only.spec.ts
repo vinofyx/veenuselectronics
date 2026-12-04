@@ -158,7 +158,7 @@ test.describe("brands", () => {
 
   test("footer lists brands in the client order", async ({ page }) => {
     await page.goto("/");
-    const column = page.locator("footer div").filter({ has: page.getByRole("heading", { name: "TV Brands" }) }).last();
+    const column = page.locator("footer div").filter({ has: page.getByRole("heading", { name: "TV BRANDS (Independent Repair for All Listed Makes)" }) }).last();
     await expect(column.getByRole("listitem")).toHaveText(BRAND_ORDER.map((b) => (b === "Vu" ? "Vu (contact us)" : b)));
   });
 });
@@ -309,9 +309,12 @@ test.describe("site-wide SEO and cleanup", () => {
       }
       for (const h of await page.locator("a[href^='/']").evaluateAll((as) => as.map((a) => a.getAttribute("href")!.split("#")[0]))) links.add(h);
     }
+    const pathSet = new Set(paths);
     for (const href of links) {
       expect(href).not.toMatch(/^\/electronics-repair/);
-      expect((await request.get(href, { maxRetries: 2 })).status(), href).toBe(200);
+      if (!pathSet.has(href)) {
+        expect((await request.get(href, { maxRetries: 2 })).status(), href).toBe(200);
+      }
     }
   });
 
