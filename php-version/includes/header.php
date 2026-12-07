@@ -38,9 +38,9 @@ $currentPath = $meta['path'] ?? '/';
         <strong>Independent TV repair specialist</strong> &middot; <?= h(BUSINESS['address']['locality'] . ', ' . BUSINESS['address']['city']) ?>
       </p>
       <ul class="utility-phones">
-        <li><a href="<?= h(tel_href(BUSINESS['phone'])) ?>"><?= h(BUSINESS['phoneDisplay']) ?></a></li>
-        <li><a href="<?= h(tel_href(BUSINESS['phoneSecondary'])) ?>"><?= h(BUSINESS['phoneSecondaryDisplay']) ?></a></li>
-        <li><a href="<?= h(whatsapp_href()) ?>" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+        <li><a href="<?= h(tel_href(BUSINESS['phone'])) ?>"><span class="u-icon" aria-hidden="true">&#9742;</span> <?= h(BUSINESS['phoneDisplay']) ?></a></li>
+        <li><a href="<?= h(tel_href(BUSINESS['phoneSecondary'])) ?>"><span class="u-icon" aria-hidden="true">&#9742;</span> <?= h(BUSINESS['phoneSecondaryDisplay']) ?></a></li>
+        <li><a href="mailto:<?= h(BUSINESS['email']) ?>"><span class="u-icon" aria-hidden="true">&#9993;</span> <?= h(BUSINESS['email']) ?></a></li>
       </ul>
     </div>
   </div>
@@ -74,7 +74,8 @@ $currentPath = $meta['path'] ?? '/';
       </nav>
 
       <div class="header-actions">
-        <a href="<?= h(tel_href()) ?>" class="btn btn-accent btn-sm">Call Now</a>
+        <a href="<?= h(tel_href()) ?>" class="btn-icon-phone" aria-label="Call <?= h(BUSINESS['phoneDisplay']) ?>">&#9742;</a>
+        <a href="/book-repair" class="btn btn-accent btn-sm">Book Repair</a>
         <button type="button" class="mobile-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
           <span></span><span></span><span></span>
         </button>

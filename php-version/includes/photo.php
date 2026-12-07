@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 const PHOTOS = [
     'workshopTv' => [
-        'file' => 'veenus-workshop-smart-tv',
-        'width' => 1156,
-        'height' => 770,
-        'widths' => [480, 768, 1156],
+        'file' => 'veenus-workshop-smart-tv-v2',
+        'width' => 1600,
+        'height' => 900,
+        'widths' => [480, 768, 1156, 1600],
         'alt' => 'Smart TV powered on and showing the Google TV start-up screen on a repair workshop bench',
     ],
     'technicianPanelRepair' => [

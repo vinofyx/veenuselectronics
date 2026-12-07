@@ -30,6 +30,16 @@ require __DIR__ . '/../includes/header.php';
     <div style="margin-top:2rem;">
       <a href="/book-repair" class="btn btn-accent">Book TV Repair</a>
       <a href="/tv-brand-repair" class="btn btn-outline">TV brands we repair</a>
+      <a href="<?= h(BUSINESS['mapsUrl']) ?>" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Get Directions &rarr;</a>
+    </div>
+    <div class="map-container" style="margin-top:2rem;">
+      <iframe
+        title="Veenus Electronics Service Area Map"
+        src="https://maps.google.com/maps?q=<?= h(BUSINESS['geo']['lat']) ?>,<?= h(BUSINESS['geo']['lng']) ?>&z=15&output=embed"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        allowfullscreen
+      ></iframe>
     </div>
   </div>
 </section>

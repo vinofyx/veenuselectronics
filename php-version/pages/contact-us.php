@@ -48,4 +48,26 @@ require __DIR__ . '/../includes/header.php';
   </div>
 </section>
 
+<section class="section bg-surface">
+  <div class="container">
+    <div class="section-heading-row">
+      <div>
+        <p class="eyebrow">Workshop Location</p>
+        <h2>Find Us on Google Maps</h2>
+        <p class="section-intro"><?= h(BUSINESS['address']['full']) ?></p>
+      </div>
+      <a href="<?= h(BUSINESS['mapsUrl']) ?>" target="_blank" rel="noopener noreferrer" class="btn btn-accent">Get Directions &rarr;</a>
+    </div>
+    <div class="map-container">
+      <iframe
+        title="Veenus Electronics Workshop Location"
+        src="https://maps.google.com/maps?q=<?= h(BUSINESS['geo']['lat']) ?>,<?= h(BUSINESS['geo']['lng']) ?>&z=16&output=embed"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        allowfullscreen
+      ></iframe>
+    </div>
+  </div>
+</section>
+
 <?php require __DIR__ . '/../includes/footer.php'; ?>
