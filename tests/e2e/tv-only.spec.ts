@@ -113,7 +113,7 @@ test.describe("contact page", () => {
   test("email, address and all 15 areas are shown; no working hours are invented", async ({ page }) => {
     await page.goto("/contact-us");
     await expect(page.locator('main a[href^="mailto:"]')).toBeVisible();
-    await expect(page.locator("main").getByText(/Door (number|No\.) 8-08-007, Doventon Road, Bollaram, PIN 500010, India/)).toBeVisible();
+    await expect(page.locator("main").getByText("24-38/T/2, Madhura Enclave, Sri Sai Colony, Alwal, PIN 500010, India")).toBeVisible();
     await expect(page.locator("main").getByRole("list", { name: "Service areas" }).getByRole("listitem")).toHaveText(AREAS);
     await expect(page.locator("main").getByText("Working hours")).toHaveCount(0);
   });

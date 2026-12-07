@@ -18,12 +18,12 @@ export const VERIFIED_CONTACT = {
   whatsappSecondary: "916300985787",
   email: "n.vikram1086@gmail.com",
   address: {
-    doorNumber: "Door number 8-08-007",
-    street: "Doventon Road",
-    locality: "Bollaram",
-    city: "Hyderabad",
+    doorNumber: "24-38/T/2, Madhura Enclave",
+    street: "Sri Sai Colony",
+    locality: "Alwal",
+    city: "Secunderabad",
     state: "Telangana",
     postcode: "500010",
   },
-  mapsUrl: "https://www.google.com/maps/search/?api=1&query=Door+number+8-08-007%2C+Doventon+Road%2C+Bollaram%2C+PIN+500010%2C+India",
+  mapsUrl: "https://maps.app.goo.gl/BK8QAvhfKH7S4QW7A?g_st=awb",
 } as const;
