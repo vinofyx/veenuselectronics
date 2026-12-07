@@ -183,7 +183,7 @@ describe("confirmed contact details", () => {
 
   it("shows the configured email and address without environment variables", () => {
     assert.ok(b.email.includes("@"));
-    assert.match(fullAddress(b), /Doventon Road, Bollaram, PIN 500010/);
+    assert.match(fullAddress(b), /Sri Sai Colony, Alwal, PIN 500010/);
   });
 
   it("invents no working hours", () => assert.equal(b.workingHours, ""));
